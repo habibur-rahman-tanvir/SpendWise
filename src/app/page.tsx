@@ -1,69 +1,42 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, ChartNoAxesCombined, CircleDollarSign, CreditCard, Layers3, ShieldCheck, Sparkles, Target, Wallet } from "lucide-react";
+import { PublicNav } from "@/components/shared/public-nav";
+import { Footer } from "@/components/shared/footer";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+const features = [
+  { icon: CircleDollarSign, title: "Income, clearly tracked", copy: "See every paycheck, side project, and other source of income in one place.", tone: "bg-emerald-50 text-emerald-700" },
+  { icon: CreditCard, title: "Expenses that make sense", copy: "Group purchases into your own categories and spot where your money goes.", tone: "bg-rose-50 text-rose-700" },
+  { icon: Target, title: "Budgets that keep you on track", copy: "Set monthly limits and get a clear picture of what remains.", tone: "bg-blue-50 text-blue-700" },
+  { icon: ChartNoAxesCombined, title: "Reports worth checking", copy: "Turn everyday transactions into useful, easy-to-read patterns.", tone: "bg-violet-50 text-violet-700" },
+  { icon: Layers3, title: "Categories that fit your life", copy: "Start with thoughtful defaults, then make the tracker your own.", tone: "bg-amber-50 text-amber-700" },
+  { icon: ShieldCheck, title: "Private by design", copy: "Your records stay connected to your account, with no bank access required.", tone: "bg-cyan-50 text-cyan-700" },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+  return <><PublicNav/><main>
+    <section className="relative overflow-hidden bg-[#f7fbf8] dark:bg-slate-950"><div className="absolute -right-32 top-0 size-[500px] rounded-full bg-emerald-100/60 blur-3xl dark:bg-emerald-950/30"/><div className="absolute bottom-0 left-0 size-64 rounded-full bg-teal-100/40 blur-3xl dark:bg-teal-950/20"/>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:px-8 lg:py-24">
+        <div className="max-w-xl"><div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-sm dark:border-emerald-900 dark:bg-slate-900 dark:text-emerald-200"><Sparkles size={14}/> A calmer way to manage money</div>
+          <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[58px] dark:text-white">Take control of your money, <span className="text-emerald-600">one transaction</span> at a time.</h1>
+          <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 dark:text-slate-300">A simple, thoughtful place to track what comes in, understand what goes out, and make a plan that feels like yours.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/register"><Button size="lg">Start tracking for free <ArrowRight size={17}/></Button></Link><Link href="#features"><Button variant="outline" size="lg">Explore features</Button></Link></div>
+          <div className="mt-8 flex items-center gap-3 text-sm text-slate-500"><span className="grid size-8 place-items-center rounded-full bg-emerald-100 text-emerald-700"><ShieldCheck size={16}/></span>No bank connection. Your finances, your way.</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="relative mx-auto w-full max-w-[580px] lg:ml-auto">
+          <div className="absolute -left-6 top-16 z-10 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:block dark:border-slate-700 dark:bg-slate-900"><div className="flex items-center gap-2 text-xs font-medium text-slate-500"><span className="size-2 rounded-full bg-emerald-500"/> Income this month</div><div className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">৳ 48,500.00</div><div className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-700"><ArrowUpRight size={14}/> +8.2% from last month</div></div>
+          <Card className="overflow-hidden rounded-[28px] border-white bg-white/95 p-4 shadow-2xl shadow-emerald-900/10 sm:p-6 dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center justify-between"><div><div className="text-xs font-medium text-slate-500">Good morning, Alex</div><div className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">Your overview</div></div><div className="grid size-10 place-items-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><Wallet size={19}/></div></div>
+            <div className="mt-5 rounded-2xl bg-slate-950 p-5 text-white sm:p-6"><div className="flex items-center justify-between text-xs text-slate-300"><span>Total balance</span><span className="rounded-full bg-white/10 px-2.5 py-1">Demo preview</span></div><div className="mt-2 text-3xl font-semibold tracking-tight">৳ 32,850.00</div><div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl bg-white/10 p-3"><div className="flex items-center gap-1.5 text-xs text-slate-300"><span className="size-1.5 rounded-full bg-emerald-400"/>Income</div><div className="mt-1.5 text-sm font-semibold">৳ 48,500</div></div><div className="rounded-xl bg-white/10 p-3"><div className="flex items-center gap-1.5 text-xs text-slate-300"><span className="size-1.5 rounded-full bg-rose-400"/>Expenses</div><div className="mt-1.5 text-sm font-semibold">৳ 15,650</div></div></div></div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-[1.3fr_1fr]"><div className="rounded-2xl border border-slate-100 p-4 dark:border-slate-800"><div className="flex items-center justify-between"><span className="text-sm font-semibold text-slate-800 dark:text-slate-100">Cash flow</span><span className="text-[10px] text-slate-400">DEMO DATA</span></div><div className="mt-4 flex h-24 items-end gap-2">{[42,61,52,77,58,88,67,100,76,90,69,82].map((height,index)=><div key={index} className="flex flex-1 flex-col justify-end gap-1"><div style={{height:`${height*0.59}%`}} className="rounded-t bg-emerald-300/75 dark:bg-emerald-600/75"/><div style={{height:`${height*0.3}%`}} className="rounded-t bg-rose-200 dark:bg-rose-900"/></div>)}</div><div className="mt-2 flex justify-between text-[10px] text-slate-400"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div></div>
+              <div className="rounded-2xl border border-slate-100 p-4 dark:border-slate-800"><div className="text-sm font-semibold text-slate-800 dark:text-slate-100">Spending</div><div className="mx-auto mt-4 grid size-24 place-items-center rounded-full" style={{background:"conic-gradient(#10b981 0 34%,#7dd3fc 34% 58%,#fbbf24 58% 76%,#e2e8f0 76% 100%)"}}><div className="grid size-[62px] place-items-center rounded-full bg-white text-center text-[10px] font-medium text-slate-500 dark:bg-slate-900">by category</div></div><div className="mt-3 space-y-1.5 text-[10px] text-slate-500"><div className="flex justify-between"><span>Food & dining</span><b className="text-slate-700 dark:text-slate-200">34%</b></div><div className="flex justify-between"><span>Transport</span><b className="text-slate-700 dark:text-slate-200">24%</b></div></div></div></div>
+          </Card><div className="absolute -bottom-6 -right-3 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:block dark:border-slate-700 dark:bg-slate-900"><div className="flex items-center gap-2 text-xs font-medium text-slate-500"><span className="grid size-7 place-items-center rounded-lg bg-rose-50 text-rose-600"><ArrowDownRight size={15}/></span> Dining</div><div className="mt-2 text-base font-semibold text-slate-900 dark:text-white">৳ 2,450.00</div></div>
+          <p className="mt-4 text-center text-xs text-slate-400">Illustrative demo preview — not real account data</p>
         </div>
-      </main>
-    </div>
-  );
+      </div>
+    </section>
+    <section id="features" className="mx-auto max-w-7xl px-5 py-20 sm:py-24 lg:px-8"><div className="mx-auto max-w-2xl text-center"><p className="text-sm font-bold uppercase tracking-[.16em] text-emerald-700">Everything in one clear view</p><h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">Money management that feels manageable.</h2><p className="mt-4 leading-7 text-slate-500">The everyday tools you need, without the noise you don’t.</p></div><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(({icon:Icon,title,copy,tone})=><Card key={title} className="p-6 transition duration-200 hover:-translate-y-1 hover:shadow-md"><span className={`grid size-11 place-items-center rounded-2xl ${tone}`}><Icon size={21}/></span><h3 className="mt-5 font-semibold text-slate-900 dark:text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{copy}</p></Card>)}</div></section>
+    <section id="how-it-works" className="bg-slate-50 py-20 dark:bg-slate-900/50"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="max-w-xl"><p className="text-sm font-bold uppercase tracking-[.16em] text-emerald-700">A simple rhythm</p><h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">A little clarity adds up.</h2></div><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[["01","Add a transaction","Capture money in or out as it happens."],["02","Make it yours","Choose the category and payment method."],["03","Set a monthly plan","Create budgets for your total or a category."],["04","Notice the patterns","Use reports to see what is working." ]].map(([number,title,copy])=><div key={number} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950"><div className="text-xs font-bold tracking-widest text-emerald-600">{number}</div><h3 className="mt-5 font-semibold text-slate-900 dark:text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{copy}</p></div>)}</div></div></section>
+    <section className="px-5 py-20 sm:py-24"><div className="mx-auto max-w-5xl rounded-[32px] bg-emerald-700 px-6 py-12 text-center text-white sm:px-12 sm:py-16"><BarChart3 className="mx-auto" size={28}/><h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">Make room for better money habits.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-emerald-100 sm:text-base">Start with what you have. Build a clearer picture with every transaction.</p><Link href="/register" className="mt-7 inline-flex"><Button className="bg-white text-emerald-800 hover:bg-emerald-50" size="lg">Create your free account <ArrowRight size={17}/></Button></Link></div></section>
+  </main><Footer/></>;
 }
