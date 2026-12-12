@@ -14,15 +14,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "SpendWise — Personal Finance, Made Clear", template: "%s | SpendWise" },
-  description: "Track income, expenses, budgets, and spending habits with a clear, private personal finance dashboard.",
+  title: {
+    default: "SpendWise — Personal Finance, Made Clear",
+    template: "%s | SpendWise",
+  },
+  description:
+    "Track income, expenses, budgets, and spending habits with a clear, private personal finance dashboard.",
   applicationName: "SpendWise",
-  keywords: ["personal finance", "expense tracker", "budget planner", "income tracker"],
+  keywords: [
+    "personal finance",
+    "expense tracker",
+    "budget planner",
+    "income tracker",
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
       </body>

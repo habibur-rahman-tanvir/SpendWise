@@ -6,8 +6,21 @@ import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const dark = resolvedTheme === "dark";
-  return <Button variant="ghost" size="icon" className="rounded-full" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setTheme(dark ? "light" : "dark")}>
-    {dark ? <Sun size={18} /> : <Moon size={18} />}
-  </Button>;
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="rounded-full"
+      aria-label="Toggle theme"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      <span className="inline-flex dark:hidden" aria-hidden="true">
+        <Moon size={18} />
+      </span>
+      <span className="hidden dark:inline-flex" aria-hidden="true">
+        <Sun size={18} />
+      </span>
+    </Button>
+  );
 }
